@@ -1,54 +1,36 @@
-import { useState, type CSSProperties, type PointerEvent } from 'react'
+import { useState, useEffect } from 'react'
+import Nav from './components/Nav'
+import Footer from './components/Footer'
+import Home from './pages/Home'
+import Portfolio from './pages/Portfolio'
+import PricingPage from './pages/Pricing'
+import ServicesPage from './pages/Services'
+import ContactPage from './pages/Contact'
+import HowItWorksPage from './pages/HowItWorks'
+
+export type Page = 'home' | 'portfolio' | 'pricing' | 'services' | 'contact' | 'how-it-works'
 
 export default function App() {
-  const [hovering, setHovering] = useState(false)
-  const [cursor, setCursor] = useState({ x: 0, y: 0 })
+  const [page, setPage] = useState<Page>('home')
 
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    setCursor({ x: event.clientX - rect.left, y: event.clientY - rect.top })
-  }
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [page])
 
-  // The hover layer is the same dot grid scaled up, revealed only within a soft
-  // circle that follows the cursor — so dots appear to bloom under the pointer.
-  const mask = `radial-gradient(circle at ${cursor.x}px ${cursor.y}px, #000 72px, transparent 120px)`
-
-  const container: CSSProperties = {
-    position: 'relative',
-    width: '100%',
-    minHeight: '100vh',
-    overflow: 'hidden',
-    backgroundColor: '#f8fbff',
-  }
-  const dots: CSSProperties = {
-    position: 'absolute',
-    inset: 0,
-    backgroundImage:
-      'radial-gradient(circle at center, rgba(157, 200, 255, 0.52) 1.2px, transparent 1.4px)',
-    backgroundPosition: 'center',
-    backgroundSize: '18px 18px',
-  }
-  const dotsHover: CSSProperties = {
-    position: 'absolute',
-    inset: 0,
-    backgroundImage:
-      'radial-gradient(circle at center, rgba(157, 200, 255, 0.52) 2.16px, transparent 2.36px)',
-    backgroundPosition: 'center',
-    backgroundSize: '18px 18px',
-    opacity: hovering ? 1 : 0,
-    maskImage: mask,
-    WebkitMaskImage: mask,
-  }
+  const nav = (p: Page) => setPage(p)
 
   return (
-    <div
-      style={container}
-      onPointerEnter={() => setHovering(true)}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={() => setHovering(false)}
-    >
-      <div style={dots} />
-      <div style={dotsHover} />
+    <div className="min-h-screen bg-white text-[#0a0a0a]">
+      <Nav currentPage={page} navigate={nav} />
+      <main>
+        {page === 'home' && <Home navigate={nav} />}
+        {page === 'portfolio' && <Portfolio />}
+        {page === 'pricing' && <PricingPage navigate={nav} />}
+        {page === 'services' && <ServicesPage navigate={nav} />}
+        {page === 'contact' && <ContactPage />}
+        {page === 'how-it-works' && <HowItWorksPage navigate={nav} />}
+      </main>
+      <Footer navigate={nav} />
     </div>
   )
 }
