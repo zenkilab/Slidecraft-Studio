@@ -1,1 +1,10 @@
-{}
+{
+  "description": "This web application streamlines the creation of professional presentation design websites, offering users a comprehensive portfolio, pricing options, and booking features to convert visitors into clients.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
