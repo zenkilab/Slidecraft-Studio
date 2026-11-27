@@ -10,14 +10,31 @@ import HowItWorksPage from './pages/HowItWorks'
 
 export type Page = 'home' | 'portfolio' | 'pricing' | 'services' | 'contact' | 'how-it-works'
 
+const pages: Page[] = ['home', 'portfolio', 'pricing', 'services', 'contact', 'how-it-works']
+
+// Hash routing: back/forward, direct links and refresh work on any static host (GitHub Pages, Cloudflare Pages).
+const fromHash = (): Page => {
+  const h = window.location.hash.replace(/^#\/?/, '') as Page
+  return pages.includes(h) ? h : 'home'
+}
+
 export default function App() {
-  const [page, setPage] = useState<Page>('home')
+  const [page, setPage] = useState<Page>(fromHash)
+
+  useEffect(() => {
+    const onHash = () => setPage(fromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [page])
 
-  const nav = (p: Page) => setPage(p)
+  const nav = (p: Page) => {
+    window.location.hash = p === 'home' ? '' : '/' + p
+    setPage(p)
+  }
 
   return (
     <div className="min-h-screen bg-white text-[#0a0a0a]">

@@ -37,10 +37,10 @@ export default function ContactPage() {
             className="text-4xl text-[#0a0a0a] mb-3"
             style={{ fontFamily: 'DM Serif Display, serif' }}
           >
-            Request received!
+            Preview only
           </h2>
           <p className="text-[16px] text-[#737373] leading-relaxed">
-            We'll review your brief and respond within 2 business hours with next steps and a project confirmation.
+            This form is not connected to a backend yet, so nothing was sent. Please do not rely on this submission.
           </p>
           <button
             onClick={() => setSubmitted(false)}
