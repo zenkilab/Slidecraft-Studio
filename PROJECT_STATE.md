@@ -17,6 +17,7 @@ Last updated: 2026-11-27.
 | Visual diff original dev server vs production build (6 pages x 4 viewports) | PASS: 20/24 identical, 4 home pages differ by 1-2 px (antialiasing) |
 | Gitleaks 8.30.1 (history + working tree) | PASS, no leaks |
 | External assets (9 Unsplash images, Google Fonts CSS) | PASS, HTTP 200 |
+| Live site https://zenkilab.github.io/Slidecraft-Studio/ (GitHub Actions run 46042759884): HTTP 200, JS/CSS 200, robots noindex; 6 pages x desktop+mobile load, 0 broken images, fonts loaded, 0 page/HTTP errors; mobile + desktop nav and back verified | PASS |
 | Lint / unit tests | SKIPPED: none exist in the project |
 | Comparison with live Figma Make preview | SKIPPED: requires Figma login; recovered source used as baseline |
 
